@@ -1,0 +1,46 @@
+●	Before connecting individual components, establish the common power lines on your breadboard.
+●	Connect ESP32 GND to the breadboard Negative (−) Rail.
+●	Connect ESP32 3.3V to the breadboard Positive (+) Rail for 3.3V power.
+●	Connect ESP32 VIN / 5V to a separate 5V Rail to power the HC-SR04 sensor.
+
+Step-by-Step Module Wiring
+
+1. 0.96" OLED Display (I2C SSD1306)
+
+VCC → ESP32 3.3V Rail
+GND → ESP32 GND Rail
+SDA → ESP32 GPIO 21
+SCL → ESP32 GPIO 22
+ the HC-SR04's 5V ECHO signal to approximately 3.3V, protecting the ESP32 input.
+
+2. DHT11 Temperature & Humidity Sensor
+
+VCC → ESP32 3.3V Rail
+GND → ESP32 GND Rail
+DATA → ESP32 GPIO 4
+
+3. TTP223 Capacitive Touch Sensor
+
+VCC → ESP32 3.3V Rail
+GND → ESP32 GND Rail
+SIG / OUT → ESP32 GPIO 15
+
+4. Active Buzzer
+
+Positive (+) / VCC → ESP32 GPIO 19
+Negative (−) / GND → ESP32 GND Rail
+
+5. HC-SR04 Ultrasonic Distance Sensor
+
+VCC → ESP32 VIN / 5V Pin
+GND → ESP32 GND Rail
+TRIG → ESP32 GPIO 5
+ECHO → Voltage Divider Network → ESP32 GPIO 18
+
+●	HC-SR04 ECHO Voltage Divider Connections
+●	Connect HC-SR04 ECHO to one leg of a 1 kΩ resistor.
+●	Connect the other leg of the 1 kΩ resistor to ESP32 GPIO 18.
+●	Connect one leg of a 2 kΩ resistor to the same junction as GPIO 18.
+●	Connect the remaining leg of the 2 kΩ resistor to the GND Rail.
+
+Important: The voltage divider reduces the HC-SR04's 5V ECHO signal to approximately 3.3V, protecting the ESP32 input.
